@@ -1,17 +1,18 @@
 class Solution {
 public:
-    bool prefectnum(int n){
-        int sq=(int) sqrt(n);
+    bool isPrefect(int n){
+        int sq=sqrt(n);
         return sq*sq==n;
     }
+
     int minsq(int n,vector<int> &dp){
-        if(prefectnum(n)) return 1;
+        if(isPrefect(n)) return 1;
         if(dp[n]!=-1) return dp[n];
-        int mn=INT_MAX;
+        int mn=n;
         for(int i=1;i*i<=n;i++){
-            int count=minsq((i*i),dp)+minsq(n-(i*i),dp);
+            int count=minsq(i*i,dp)+minsq(n-i*i,dp);
             mn=min(mn,count);
-         } 
+        }
         return dp[n]=mn;
     }
     int numSquares(int n) {
